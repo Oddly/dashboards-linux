@@ -1,0 +1,1803 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Cross-host resource efficiency view: identifies underutilized capacity across CPU, memory, disk, and compute demand. Low usage = red (waste), right-sized = green (efficient).",
+  "graphTooltip": 1,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "linux"
+      ],
+      "targetBlank": false,
+      "title": "Linux Dashboards",
+      "tooltip": "",
+      "type": "dashboards"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-linux-overview"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Metrics",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-linux-metrics"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "CPU",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-cpu-scheduler"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Memory",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-memory-swap"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Disk",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-disk-io"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Network",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-network-protocols"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Services",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-systemd-services"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Process",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-process-system"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Efficiency",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-resource-efficiency"
+    }
+  ],
+  "panels": [
+    {
+      "type": "row",
+      "title": "Fleet Summary",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "panels": []
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "title": "Hosts",
+      "description": "Number of unique hosts reporting CPU metrics.\nSource: system.cpu",
+      "id": 4,
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4477AA",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "noValue": "N/A",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.cpu\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "host.name",
+              "id": "2",
+              "type": "cardinality"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "3",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "title": "CPU Usage",
+      "description": "Fleet-wide average CPU usage (user + system).\nSource: system.cpu",
+      "id": 9,
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 4,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.cpu\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.cpu.user.norm.pct",
+              "id": "5",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "field": "system.cpu.system.norm.pct",
+              "id": "6",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "id": "7",
+              "type": "bucket_script",
+              "pipelineVariables": [
+                {
+                  "name": "user",
+                  "pipelineAgg": "5"
+                },
+                {
+                  "name": "sys",
+                  "pipelineAgg": "6"
+                }
+              ],
+              "settings": {
+                "script": "params.user + params.sys"
+              }
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "8",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "title": "Memory Usage",
+      "description": "Fleet-wide average memory usage.\nSource: system.memory",
+      "id": 12,
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 9,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.memory\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.memory.actual.used.pct",
+              "id": "10",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "11",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "title": "Disk Usage",
+      "description": "Fleet-wide average disk usage (physical devices only).\nSource: system.filesystem",
+      "id": 15,
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 14,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.2
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.75
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.filesystem\" AND host.name: ($host) AND system.filesystem.device_name: \\/dev*",
+          "metrics": [
+            {
+              "field": "system.filesystem.used.pct",
+              "id": "13",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "14",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "title": "Load / Core",
+      "description": "Fleet-wide average 1-minute load normalized per core.\nSource: system.load",
+      "id": 18,
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 19,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "short",
+          "noValue": "N/A",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.load\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.load.norm.1",
+              "id": "16",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "17",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "CPU Efficiency",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 19,
+      "panels": []
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "bargauge",
+      "title": "CPU Usage by Host",
+      "description": "Per-host CPU usage (user + system). Bars colored by efficiency thresholds.\nSource: system.cpu",
+      "id": 25,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.cpu\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.cpu.user.norm.pct",
+              "id": "20",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "field": "system.cpu.system.norm.pct",
+              "id": "21",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "id": "22",
+              "type": "bucket_script",
+              "pipelineVariables": [
+                {
+                  "name": "user",
+                  "pipelineAgg": "20"
+                },
+                {
+                  "name": "sys",
+                  "pipelineAgg": "21"
+                }
+              ],
+              "settings": {
+                "script": "params.user + params.sys"
+              }
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "23",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "24",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "timeseries",
+      "title": "CPU Usage Over Time",
+      "description": "Per-host CPU usage trend over time.\nSource: system.cpu",
+      "id": 31,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "min": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.cpu\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.cpu.user.norm.pct",
+              "id": "26",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "field": "system.cpu.system.norm.pct",
+              "id": "27",
+              "type": "avg",
+              "hide": true
+            },
+            {
+              "id": "28",
+              "type": "bucket_script",
+              "pipelineVariables": [
+                {
+                  "name": "user",
+                  "pipelineAgg": "26"
+                },
+                {
+                  "name": "sys",
+                  "pipelineAgg": "27"
+                }
+              ],
+              "settings": {
+                "script": "params.user + params.sys"
+              }
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "29",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "30",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Memory Efficiency",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "id": 32,
+      "panels": []
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "bargauge",
+      "title": "Memory Usage by Host",
+      "description": "Per-host memory usage. Bars colored by efficiency thresholds.\nSource: system.memory",
+      "id": 36,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 15
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.memory\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.memory.actual.used.pct",
+              "id": "33",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "34",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "35",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "timeseries",
+      "title": "Memory Usage Over Time",
+      "description": "Per-host memory usage trend over time.\nSource: system.memory",
+      "id": 40,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 15
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "min": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.memory\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.memory.actual.used.pct",
+              "id": "37",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "38",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "39",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Disk Efficiency",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 41,
+      "panels": []
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "bargauge",
+      "title": "Disk Usage by Host",
+      "description": "Per-host disk usage (physical devices only). Bars colored by efficiency thresholds.\nSource: system.filesystem",
+      "id": 45,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.2
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.75
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "noValue": "N/A",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.filesystem\" AND host.name: ($host) AND system.filesystem.device_name: \\/dev*",
+          "metrics": [
+            {
+              "field": "system.filesystem.used.pct",
+              "id": "42",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "43",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "44",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "timeseries",
+      "title": "Disk Usage Over Time",
+      "description": "Per-host disk usage trend over time (physical devices only).\nSource: system.filesystem",
+      "id": 49,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.2
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.75
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "min": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.filesystem\" AND host.name: ($host) AND system.filesystem.device_name: \\/dev*",
+          "metrics": [
+            {
+              "field": "system.filesystem.used.pct",
+              "id": "46",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "47",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "48",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Compute Demand",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 32
+      },
+      "id": 50,
+      "panels": []
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "bargauge",
+      "title": "Load per Core by Host",
+      "description": "Per-host 1-minute load average normalized per CPU core.\nSource: system.load",
+      "id": 54,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 33
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "short",
+          "noValue": "N/A",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.load\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.load.norm.1",
+              "id": "51",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "52",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "53",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "type": "timeseries",
+      "title": "Load per Core Over Time",
+      "description": "Per-host normalized load trend over time.\nSource: system.load",
+      "id": 58,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 33
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 0.15
+              },
+              {
+                "color": "#228833",
+                "value": 0.4
+              },
+              {
+                "color": "#4477AA",
+                "value": 0.7
+              }
+            ]
+          },
+          "unit": "short",
+          "min": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "query": "data_stream.dataset: \"system.load\" AND host.name: ($host)",
+          "metrics": [
+            {
+              "field": "system.load.norm.1",
+              "id": "55",
+              "type": "avg"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "type": "terms",
+              "field": "host.name",
+              "id": "56",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "20",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "id": "57",
+              "settings": {
+                "interval": "$interval",
+                "trimEdges": "1",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "alias": "{{host.name}}",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "linux"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Data Source",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "elasticsearch",
+        "queryValue": "",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "auto": true,
+        "auto_count": 100,
+        "auto_min": "10s",
+        "current": {
+          "selected": true,
+          "text": "$__auto",
+          "value": "$__auto"
+        },
+        "hide": 2,
+        "label": "Interval",
+        "name": "interval",
+        "options": [
+          {
+            "selected": true,
+            "text": "$__auto",
+            "value": "$__auto"
+          },
+          {
+            "selected": false,
+            "text": "10s",
+            "value": "10s"
+          },
+          {
+            "selected": false,
+            "text": "30s",
+            "value": "30s"
+          },
+          {
+            "selected": false,
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "10m",
+            "value": "10m"
+          },
+          {
+            "selected": false,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          }
+        ],
+        "query": "10s,30s,1m,5m,10m,30m,1h",
+        "queryValue": "",
+        "refresh": 2,
+        "type": "interval"
+      },
+      {
+        "allValue": "",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "${datasource}"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"host.name\", \"query\": \"data_stream.dataset: system.cpu\"}",
+        "description": "Filter metrics by host",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Host",
+        "multi": true,
+        "name": "host",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"host.name\", \"query\": \"data_stream.dataset: system.cpu\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "LX-08 Resource Efficiency",
+  "uid": "lx-resource-efficiency",
+  "__inputs": [
+    {
+      "name": "DS_DATASOURCE",
+      "label": "Data Source",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "elasticsearch",
+      "pluginName": "Elasticsearch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.3.2"
+    }
+  ]
+}

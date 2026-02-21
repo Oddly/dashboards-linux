@@ -1,0 +1,5635 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Comprehensive Linux host metrics: CPU pressure, memory pressure, disk I/O, network protocol health, systemd services, and user sessions.",
+  "graphTooltip": 1,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "linux"
+      ],
+      "targetBlank": false,
+      "title": "Linux Dashboards",
+      "tooltip": "",
+      "type": "dashboards"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-linux-overview"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Metrics",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-linux-metrics"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "CPU",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-cpu-scheduler"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Memory",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-memory-swap"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Disk",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-disk-io"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Network",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-network-protocols"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Services",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-systemd-services"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Process",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-process-system"
+    },
+    {
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Efficiency",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/lx-resource-efficiency"
+    }
+  ],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "panels": [],
+      "title": "System Overview",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#4477AA",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4477AA",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms",
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.uptime.duration.ms",
+              "id": "1",
+              "type": "max"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.uptime\" AND host.name: ($host) AND system.uptime.duration.ms: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Uptime",
+      "type": "stat",
+      "description": "System uptime since last boot.\n\nRequires: System integration \u2192 Uptime metricset.\nFleet: Enable \"Collect system uptime metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#66CCEE",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#66CCEE",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 1
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.process.summary.total",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.total: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Processes",
+      "type": "stat",
+      "description": "Total number of processes on the host.\n\nRequires: System integration \u2192 Process Summary metricset.\nFleet: Enable \"Collect system process summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#228833",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.process.summary.running",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.running: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Running",
+      "type": "stat",
+      "description": "Number of processes in running state.\n\nRequires: System integration \u2192 Process Summary metricset.\nFleet: Enable \"Collect system process summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              },
+              {
+                "color": "#EE6677",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 1
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.process.summary.zombie",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.zombie: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Zombie",
+      "type": "stat",
+      "description": "Zombie processes (terminated but not reaped). Non-zero indicates a bug in a parent process.\n\nRequires: System integration \u2192 Process Summary metricset.\nFleet: Enable \"Collect system process summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EE6677",
+                "value": null
+              },
+              {
+                "color": "#228833",
+                "value": 200
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.entropy.available_bits",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.entropy\" AND host.name: ($host) AND system.entropy.available_bits: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Entropy",
+      "type": "stat",
+      "description": "Available entropy bits from /dev/random. Low values (<200) can stall cryptographic operations.\n\nRequires: Linux integration \u2192 Entropy metricset.\nFleet: Enable \"Collect entropy metrics\" in the Linux integration."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 8,
+      "panels": [],
+      "title": "CPU",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "Core {{system.core.id}}",
+          "bucketAggs": [
+            {
+              "field": "system.core.id",
+              "id": "3",
+              "settings": {
+                "order": "asc",
+                "orderBy": "_key",
+                "size": "64"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.core.user.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.core\" AND host.name: ($host)",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Per-Core CPU Usage",
+      "type": "timeseries",
+      "description": "Per-CPU core utilization breakdown. Each series represents one logical core showing user-space CPU percentage.\n\nRequires: System integration \u2192 Core metricset.\nFleet: Enable \"Collect CPU core metrics\" in the System integration with core.metrics set to ['percentages']."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "some 10s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.cpu.some.10.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.cpu.some.10.pct: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "some 60s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.cpu.some.60.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.cpu.some.60.pct: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "some 300s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.cpu.some.300.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.cpu.some.300.pct: *",
+          "refId": "C",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "CPU Pressure (PSI)",
+      "type": "timeseries",
+      "description": "CPU Pressure Stall Information (PSI). Shows the percentage of time processes were stalled waiting for CPU over 10s, 60s, and 300s windows.\n\nRequires: Linux integration \u2192 Pressure metricset (PSI).\nNot available in Fleet UI \u2014 requires standalone agent YAML config with pressure metricset. Requires kernel 4.20+ with CONFIG_PSI=y."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "id": 11,
+      "panels": [],
+      "title": "Memory Pressure",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              },
+              {
+                "color": "#EE6677",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 0,
+        "y": 15
+      },
+      "id": 12,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.memory.vmstat.oom_kill",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.oom_kill: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "OOM Kills",
+      "type": "stat",
+      "description": "Cumulative OOM kill count from /proc/vmstat. Any non-zero value indicates the system ran critically low on memory.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 4,
+        "y": 15
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "some 10s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.memory.some.10.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.memory.some.10.pct: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "full 10s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.memory.full.10.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.memory.full.10.pct: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Memory Pressure",
+      "type": "timeseries",
+      "description": "Memory PSI metrics. \"some\" = at least one task stalled on memory; \"full\" = all tasks stalled.\n\nRequires: Linux integration \u2192 Pressure metricset (PSI).\nNot available in Fleet UI \u2014 requires standalone agent YAML config with pressure metricset. Requires kernel 4.20+ with CONFIG_PSI=y."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 15
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "kswapd",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.memory.page_stats.kswapd_efficiency.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.page_stats.kswapd_efficiency.pct: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "direct",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.memory.page_stats.direct_efficiency.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.page_stats.direct_efficiency.pct: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Page Reclaim Efficiency",
+      "type": "timeseries",
+      "description": "Efficiency of page reclaim. kswapd handles background reclaim; direct reclaim means an allocation had to wait. Low efficiency indicates memory pressure.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 19,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 0,
+            "y": 24
+          },
+          "id": 15,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "swap in",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.swap.in.pages",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Swap In"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.swap.in.pages: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "swap out",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.swap.out.pages",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Swap Out"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.swap.out.pages: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Swap Activity",
+          "type": "timeseries",
+          "description": "Rate of pages swapped in and out. Sustained swap activity indicates insufficient physical memory.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 6,
+            "y": 24
+          },
+          "id": 16,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "minor faults",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.pgfault",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Page Faults"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.pgfault: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "major faults",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.pgmajfault",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Major Faults"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.pgmajfault: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Page Faults",
+          "type": "timeseries",
+          "description": "Rate of page faults. Minor faults (pgfault) are normal; major faults (pgmajfault) require disk I/O and indicate working set exceeds available RAM.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 12,
+            "y": 24
+          },
+          "id": 17,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "dirty",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_dirty",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_dirty: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "writeback",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_writeback",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_writeback: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Dirty Pages",
+          "type": "timeseries",
+          "description": "Count of dirty pages (modified, not yet written to disk) and pages currently being written back.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 18,
+            "y": 24
+          },
+          "id": 18,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "kswapd",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.page_stats.pgscan_kswapd.pages",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "kswapd Scan"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.page_stats.pgscan_kswapd.pages: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "direct",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.page_stats.pgscan_direct.pages",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Direct Scan"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.page_stats.pgscan_direct.pages: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Page Scan Rate",
+          "type": "timeseries",
+          "description": "Rate of page scanning by kswapd (background) and direct reclaim (foreground). High scan rates indicate memory pressure.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        }
+      ],
+      "title": "Swap & Page Activity",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "id": 24,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "fixedColor": "#4477AA",
+                "mode": "fixed"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#4477AA",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "percentunit",
+              "noValue": "N/A"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 4,
+            "x": 0,
+            "y": 25
+          },
+          "id": 20,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "1",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.hugepages.used.pct",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.hugepages.used.pct: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Hugepages Used %",
+          "type": "stat",
+          "description": "Percentage of allocated hugepages currently in use.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "fixedColor": "#4477AA",
+                "mode": "fixed"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#4477AA",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short",
+              "decimals": 0,
+              "noValue": "N/A"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 4,
+            "x": 4,
+            "y": 25
+          },
+          "id": 21,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "1",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.hugepages.total",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.hugepages.total: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Hugepages Total",
+          "type": "stat",
+          "description": "Total number of hugepages configured on the system.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 8,
+            "x": 8,
+            "y": 25
+          },
+          "id": 22,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "total",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.hugepages.total",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.hugepages.total: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "free",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.hugepages.free",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.hugepages.free: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "surplus",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.hugepages.surplus",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.hugepages.surplus: *",
+              "refId": "C",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Hugepages Over Time",
+          "type": "timeseries",
+          "description": "Hugepage allocation over time: total, free, and surplus pages.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 8,
+            "x": 16,
+            "y": 25
+          },
+          "id": 23,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "fault alloc",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.thp_fault_alloc",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "THP Fault Alloc"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.thp_fault_alloc: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "collapse alloc",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.thp_collapse_alloc",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "THP Collapse"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.thp_collapse_alloc: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "THP Allocations",
+          "type": "timeseries",
+          "description": "Rate of Transparent Huge Page (THP) allocations via page faults and khugepaged collapse.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        }
+      ],
+      "title": "Hugepages",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "id": 29,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "description": "Kernel slab memory split into reclaimable (caches, can be freed) and unreclaimable (in-use kernel objects).\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 0,
+            "y": 26
+          },
+          "id": 25,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "reclaimable",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_slab_reclaimable",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_slab_reclaimable: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "unreclaimable",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_slab_unreclaimable",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_slab_unreclaimable: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Slab Memory",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 6,
+            "y": 26
+          },
+          "id": 26,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "stall",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.compact_stall",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Stalls"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.compact_stall: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "success",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.compact_success",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Success"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.compact_success: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "fail",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.compact_fail",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Failures"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.compact_fail: *",
+              "refId": "C",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Compaction",
+          "type": "timeseries",
+          "description": "Memory compaction activity. Stalls indicate allocation requests that triggered compaction; success/fail shows compaction outcomes.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 12,
+            "y": 26
+          },
+          "id": 27,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "active anon",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_active_anon",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_active_anon: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "inactive anon",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_inactive_anon",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_inactive_anon: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Anonymous Pages",
+          "type": "timeseries",
+          "description": "Anonymous memory pages (not backed by files). Active pages are recently accessed; inactive may be reclaimed under pressure.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 18,
+            "y": 26
+          },
+          "id": 28,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "active file",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_active_file",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_active_file: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "inactive file",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.memory.vmstat.nr_inactive_file",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.memory\" AND host.name: ($host) AND linux.memory.vmstat.nr_inactive_file: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "File Pages",
+          "type": "timeseries",
+          "description": "File-backed memory pages (page cache). Active are recently accessed; inactive are eligible for reclaim.\n\nRequires: Linux integration \u2192 Memory metricset.\nFleet: Enable \"Collect memory metrics\" in the Linux integration. Reads from /proc/meminfo and /proc/vmstat."
+        }
+      ],
+      "title": "Slab & Advanced Memory",
+      "type": "row"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 30,
+      "panels": [],
+      "title": "Disk I/O Detail",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 0,
+        "y": 27
+      },
+      "id": 31,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "await",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.await",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.await: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "read await",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.read.await",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.read.await: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "write await",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.write.await",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.write.await: *",
+          "refId": "C",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "IO Latency",
+      "type": "timeseries",
+      "description": "Average I/O latency per request in milliseconds, split by read/write. High latency indicates disk saturation or slow storage.\n\nRequires: Linux integration \u2192 IO Stat metricset.\nFleet: Enable \"Collect IO stat metrics\" in the Linux integration. Reads from /proc/diskstats."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 5,
+        "y": 27
+      },
+      "id": 32,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "busy",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.busy",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.busy: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Disk Busy %",
+      "type": "timeseries",
+      "description": "Percentage of time the disk was busy servicing I/O requests. Sustained 100% indicates saturation.\n\nRequires: Linux integration \u2192 IO Stat metricset.\nFleet: Enable \"Collect IO stat metrics\" in the Linux integration. Reads from /proc/diskstats."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 10,
+        "y": 27
+      },
+      "id": 33,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "avg queue",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.queue.avg_size",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.queue.avg_size: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Queue Depth",
+      "type": "timeseries",
+      "description": "Average number of I/O requests queued. Values consistently above 1 indicate the disk cannot keep up with demand.\n\nRequires: Linux integration \u2192 IO Stat metricset.\nFleet: Enable \"Collect IO stat metrics\" in the Linux integration. Reads from /proc/diskstats."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 15,
+        "y": 27
+      },
+      "id": 34,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "read",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.read.per_sec.bytes",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.read.per_sec.bytes: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "write",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.iostat.write.per_sec.bytes",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.iostat\" AND host.name: ($host) AND linux.iostat.write.per_sec.bytes: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "IO Throughput",
+      "type": "timeseries",
+      "description": "Disk throughput in bytes/sec for reads and writes.\n\nRequires: Linux integration \u2192 IO Stat metricset.\nFleet: Enable \"Collect IO stat metrics\" in the Linux integration. Reads from /proc/diskstats."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 20,
+        "y": 27
+      },
+      "id": 35,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "some 10s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.io.some.10.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.io.some.10.pct: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "full 10s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "linux.pressure.io.full.10.pct",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.pressure\" AND host.name: ($host) AND linux.pressure.io.full.10.pct: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "IO Pressure",
+      "type": "timeseries",
+      "description": "I/O Pressure Stall Information (PSI). \"some\" = at least one task stalled on I/O; \"full\" = all non-idle tasks stalled.\n\nRequires: Linux integration \u2192 Pressure metricset (PSI).\nNot available in Fleet UI \u2014 requires standalone agent YAML config with pressure metricset. Requires kernel 4.20+ with CONFIG_PSI=y."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 35
+      },
+      "id": 36,
+      "panels": [],
+      "title": "Network Protocol Health",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#228833",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 36
+      },
+      "id": 37,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.socket.summary.tcp.all.established",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.established: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Established",
+      "type": "stat",
+      "description": "Number of TCP connections in ESTABLISHED state.\n\nRequires: System integration \u2192 Socket Summary metricset.\nFleet: Enable \"Collect system socket summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              },
+              {
+                "color": "#CCBB44",
+                "value": 10
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 8,
+        "y": 36
+      },
+      "id": 38,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.socket.summary.tcp.all.close_wait",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.close_wait: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Close Wait",
+      "type": "stat",
+      "description": "TCP connections in CLOSE_WAIT state. High counts may indicate application not closing connections properly.\n\nRequires: System integration \u2192 Socket Summary metricset.\nFleet: Enable \"Collect system socket summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#4477AA",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4477AA",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "N/A"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 16,
+        "y": 36
+      },
+      "id": 39,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "1",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.socket.summary.tcp.all.time_wait",
+              "id": "1",
+              "type": "avg"
+            }
+          ],
+          "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.time_wait: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Time Wait",
+      "type": "stat",
+      "description": "TCP connections in TIME_WAIT state. High counts are normal on busy servers.\n\nRequires: System integration \u2192 Socket Summary metricset.\nFleet: Enable \"Collect system socket summary metrics\" in the System integration."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 40
+      },
+      "id": 40,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "retransmits/s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.network_summary.tcp.RetransSegs",
+              "hide": true,
+              "id": "1",
+              "type": "avg"
+            },
+            {
+              "id": "3",
+              "pipelineAgg": "1",
+              "settings": {
+                "unit": "1s"
+              },
+              "type": "derivative",
+              "alias": "Retransmits"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.tcp.RetransSegs: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Retransmits",
+      "type": "timeseries",
+      "description": "Rate of TCP segment retransmissions from /proc/net/snmp. High retransmits indicate network congestion or packet loss.\n\nRequires: Linux integration \u2192 Network Summary metricset.\nFleet: Enable \"Collect network summary metrics\" in the Linux integration. Reads from /proc/net/snmp."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 40
+      },
+      "id": 41,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "timeouts/s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.network_summary.tcp.TCPTimeouts",
+              "hide": true,
+              "id": "1",
+              "type": "avg"
+            },
+            {
+              "id": "3",
+              "pipelineAgg": "1",
+              "settings": {
+                "unit": "1s"
+              },
+              "type": "derivative",
+              "alias": "Timeouts"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.tcp.TCPTimeouts: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Timeouts",
+      "type": "timeseries",
+      "description": "Rate of TCP timeouts. Indicates connections that failed due to unresponsive remote peers.\n\nRequires: Linux integration \u2192 Network Summary metricset.\nFleet: Enable \"Collect network summary metrics\" in the Linux integration. Reads from /proc/net/snmp."
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#228833",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 40
+      },
+      "id": 42,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "alias": "active opens/s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.network_summary.tcp.ActiveOpens",
+              "hide": true,
+              "id": "1",
+              "type": "avg"
+            },
+            {
+              "id": "3",
+              "pipelineAgg": "1",
+              "settings": {
+                "unit": "1s"
+              },
+              "type": "derivative",
+              "alias": "Active Opens"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.tcp.ActiveOpens: *",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "passive opens/s",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval",
+                "min_doc_count": "0",
+                "trimEdges": "1"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "metrics": [
+            {
+              "field": "system.network_summary.tcp.PassiveOpens",
+              "hide": true,
+              "id": "1",
+              "type": "avg"
+            },
+            {
+              "id": "3",
+              "pipelineAgg": "1",
+              "settings": {
+                "unit": "1s"
+              },
+              "type": "derivative",
+              "alias": "Passive Opens"
+            }
+          ],
+          "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.tcp.PassiveOpens: *",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "TCP Connections",
+      "type": "timeseries",
+      "description": "Rate of new TCP connections. ActiveOpens = outbound connections initiated; PassiveOpens = inbound connections accepted.\n\nRequires: Linux integration \u2192 Network Summary metricset.\nFleet: Enable \"Collect network summary metrics\" in the Linux integration. Reads from /proc/net/snmp."
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 48
+      },
+      "id": 46,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 15,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "normal"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 8,
+            "x": 0,
+            "y": 49
+          },
+          "id": 43,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "established",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.socket.summary.tcp.all.established",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.established: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "close_wait",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.socket.summary.tcp.all.close_wait",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.close_wait: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "time_wait",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.socket.summary.tcp.all.time_wait",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.socket_summary\" AND host.name: ($host) AND system.socket.summary.tcp.all.time_wait: *",
+              "refId": "C",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "TCP Connection States",
+          "type": "timeseries",
+          "description": "TCP connection state distribution over time: established, close_wait, time_wait, and other states.\n\nRequires: System integration \u2192 Socket Summary metricset.\nFleet: Enable \"Collect system socket summary metrics\" in the System integration."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 8,
+            "x": 8,
+            "y": 49
+          },
+          "id": 44,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "in datagrams/s",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.network_summary.udp.InDatagrams",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "In Datagrams"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.udp.InDatagrams: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "out datagrams/s",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.network_summary.udp.OutDatagrams",
+                  "hide": true,
+                  "id": "1",
+                  "type": "avg"
+                },
+                {
+                  "id": "3",
+                  "pipelineAgg": "1",
+                  "settings": {
+                    "unit": "1s"
+                  },
+                  "type": "derivative",
+                  "alias": "Out Datagrams"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.network_summary\" AND host.name: ($host) AND system.network_summary.udp.OutDatagrams: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "UDP Traffic",
+          "type": "timeseries",
+          "description": "Rate of UDP datagrams sent and received from /proc/net/snmp.\n\nRequires: Linux integration \u2192 Network Summary metricset.\nFleet: Enable \"Collect network summary metrics\" in the Linux integration. Reads from /proc/net/snmp."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 8,
+            "x": 16,
+            "y": 49
+          },
+          "id": 45,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "entries",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "linux.conntrack.summary.entries",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.conntrack\" AND host.name: ($host) AND linux.conntrack.summary.entries: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Conntrack Entries",
+          "type": "timeseries",
+          "description": "Number of entries in the kernel connection tracking table (nf_conntrack). Approaching the max causes dropped connections.\n\nRequires: Linux integration \u2192 Conntrack metricset.\nFleet: Enable \"Collect conntrack metrics\" in the Linux integration. Requires nf_conntrack kernel module."
+        }
+      ],
+      "title": "Network Detail",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 49
+      },
+      "id": 49,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 50
+          },
+          "id": 47,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "total",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.process.summary.total",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.total: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "running",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.process.summary.running",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.running: *",
+              "refId": "B",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "sleeping",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.process.summary.sleeping",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.sleeping: *",
+              "refId": "C",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "idle",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.process.summary.idle",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.idle: *",
+              "refId": "D",
+              "timeField": "@timestamp"
+            },
+            {
+              "alias": "zombie",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.process.summary.zombie",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"system.process.summary\" AND host.name: ($host) AND system.process.summary.zombie: *",
+              "refId": "E",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Process States",
+          "type": "timeseries",
+          "description": "Process state distribution over time: total, running, sleeping, idle, and zombie counts.\n\nRequires: System integration \u2192 Process Summary metricset.\nFleet: Enable \"Collect system process summary metrics\" in the System integration."
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 50
+          },
+          "id": 48,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "alias": "available bits",
+              "bucketAggs": [
+                {
+                  "field": "@timestamp",
+                  "id": "2",
+                  "settings": {
+                    "interval": "$interval",
+                    "min_doc_count": "0",
+                    "trimEdges": "1"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "field": "system.entropy.available_bits",
+                  "id": "1",
+                  "type": "avg"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.entropy\" AND host.name: ($host) AND system.entropy.available_bits: *",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Entropy Over Time",
+          "type": "timeseries",
+          "description": "Available entropy bits over time. Should stay well above 200 for healthy cryptographic operations.\n\nRequires: Linux integration \u2192 Entropy metricset.\nFleet: Enable \"Collect entropy metrics\" in the Linux integration."
+        }
+      ],
+      "title": "Process & Threads",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 50
+      },
+      "id": 51,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Memory"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "bytes"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Since"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "dateTimeAsIso"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 51
+          },
+          "id": 50,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": false,
+                "displayName": "Service"
+              }
+            ],
+            "enablePagination": true
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "bucketAggs": [],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "settings": {
+                    "size": "500"
+                  },
+                  "type": "raw_data"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.service\" AND host.name: ($host)",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Service Status",
+          "type": "table",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {},
+                "includeByName": {
+                  "host.name": true,
+                  "system.service.name": true,
+                  "system.service.state": true,
+                  "system.service.sub_state": true,
+                  "system.service.load_state": true,
+                  "system.service.state_since": true,
+                  "system.service.resources.memory.usage.bytes": true,
+                  "system.service.resources.tasks.count": true
+                },
+                "indexByName": {
+                  "host.name": 0,
+                  "system.service.name": 1,
+                  "system.service.state": 2,
+                  "system.service.sub_state": 3,
+                  "system.service.load_state": 4,
+                  "system.service.state_since": 5,
+                  "system.service.resources.memory.usage.bytes": 6,
+                  "system.service.resources.tasks.count": 7
+                },
+                "renameByName": {
+                  "host.name": "Host",
+                  "system.service.name": "Service",
+                  "system.service.state": "State",
+                  "system.service.sub_state": "Sub State",
+                  "system.service.load_state": "Load State",
+                  "system.service.state_since": "Since",
+                  "system.service.resources.memory.usage.bytes": "Memory",
+                  "system.service.resources.tasks.count": "Tasks"
+                }
+              }
+            },
+            {
+              "id": "filterByValue",
+              "options": {
+                "filters": [
+                  {
+                    "fieldName": "State",
+                    "config": {
+                      "id": "regex",
+                      "options": {
+                        "value": "${service_state:raw}"
+                      }
+                    }
+                  }
+                ],
+                "type": "include",
+                "match": "all"
+              }
+            },
+            {
+              "id": "filterByValue",
+              "options": {
+                "filters": [
+                  {
+                    "fieldName": "Service",
+                    "config": {
+                      "id": "regex",
+                      "options": {
+                        "value": "${service_search:raw}"
+                      }
+                    }
+                  }
+                ],
+                "type": "include",
+                "match": "all"
+              }
+            }
+          ],
+          "description": "Systemd unit status table showing service name, state, load state, uptime, memory usage, and task count.\n\nRequires: Linux integration \u2192 Service metricset.\nFleet: Enable \"Collect service metrics\" in the Linux integration. Reads systemd unit states via D-Bus."
+        }
+      ],
+      "title": "Systemd Services",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 53,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#228833",
+                    "value": null
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 52
+          },
+          "id": 52,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": false,
+                "displayName": "Host"
+              }
+            ]
+          },
+          "pluginVersion": "12.3.2",
+          "targets": [
+            {
+              "bucketAggs": [],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "${datasource}"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "settings": {
+                    "size": "500"
+                  },
+                  "type": "raw_data"
+                }
+              ],
+              "query": "data_stream.dataset: \"linux.users\" AND host.name: ($host)",
+              "refId": "A",
+              "timeField": "@timestamp"
+            }
+          ],
+          "title": "Sessions",
+          "type": "table",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {},
+                "includeByName": {
+                  "host.name": true,
+                  "user.name": true,
+                  "system.users.type": true,
+                  "system.users.state": true,
+                  "system.users.service": true,
+                  "system.users.remote_host": true,
+                  "system.users.id": true
+                },
+                "indexByName": {
+                  "host.name": 0,
+                  "user.name": 1,
+                  "system.users.id": 2,
+                  "system.users.type": 3,
+                  "system.users.state": 4,
+                  "system.users.service": 5,
+                  "system.users.remote_host": 6
+                },
+                "renameByName": {
+                  "host.name": "Host",
+                  "user.name": "User",
+                  "system.users.id": "Session",
+                  "system.users.type": "Type",
+                  "system.users.state": "State",
+                  "system.users.service": "Service",
+                  "system.users.remote_host": "Remote Host"
+                }
+              }
+            }
+          ],
+          "description": "Active user sessions from systemd-logind. Shows logged-in users, session types, and remote hosts.\n\nRequires: Linux integration \u2192 Users metricset.\nFleet: Enable \"Collect user metrics\" in the Linux integration. Requires systemd-logind to be running (may not be active on headless servers)."
+        }
+      ],
+      "title": "Sessions & Security",
+      "type": "row"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 40,
+  "tags": [
+    "linux"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Data Source",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "elasticsearch",
+        "queryValue": "",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "auto": true,
+        "auto_count": 100,
+        "auto_min": "10s",
+        "current": {
+          "selected": true,
+          "text": "$__auto",
+          "value": "$__auto"
+        },
+        "hide": 2,
+        "label": "Interval",
+        "name": "interval",
+        "options": [
+          {
+            "selected": true,
+            "text": "$__auto",
+            "value": "$__auto"
+          },
+          {
+            "selected": false,
+            "text": "10s",
+            "value": "10s"
+          },
+          {
+            "selected": false,
+            "text": "30s",
+            "value": "30s"
+          },
+          {
+            "selected": false,
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "10m",
+            "value": "10m"
+          },
+          {
+            "selected": false,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          }
+        ],
+        "query": "10s,30s,1m,5m,10m,30m,1h",
+        "queryValue": "",
+        "refresh": 2,
+        "type": "interval"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "${datasource}"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"host.name\", \"query\": \"data_stream.dataset: system.cpu\"}",
+        "description": "Filter metrics by host",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Host",
+        "multi": false,
+        "name": "host",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"host.name\", \"query\": \"data_stream.dataset: system.cpu\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "name": "service_state",
+        "label": "Service State",
+        "type": "custom",
+        "current": {
+          "text": "All",
+          "value": ".*"
+        },
+        "options": [
+          {
+            "text": "All",
+            "value": ".*",
+            "selected": true
+          },
+          {
+            "text": "Active",
+            "value": "^active$",
+            "selected": false
+          },
+          {
+            "text": "Inactive",
+            "value": "^inactive$",
+            "selected": false
+          },
+          {
+            "text": "Failed",
+            "value": "^failed$",
+            "selected": false
+          }
+        ],
+        "query": "All : .*,Active : ^active$,Inactive : ^inactive$,Failed : ^failed$",
+        "hide": 0,
+        "includeAll": false
+      },
+      {
+        "name": "service_search",
+        "label": "Service Filter",
+        "type": "textbox",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [
+          {
+            "text": "",
+            "value": "",
+            "selected": true
+          }
+        ],
+        "query": "",
+        "hide": 0
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "LX-01 Linux Metrics",
+  "uid": "lx-linux-metrics",
+  "__inputs": [
+    {
+      "name": "DS_DATASOURCE",
+      "label": "Data Source",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "elasticsearch",
+      "pluginName": "Elasticsearch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.3.2"
+    }
+  ]
+}
